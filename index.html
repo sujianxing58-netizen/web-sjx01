@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex 学习站 · 从想法到作品</title>
+  <meta name="description" content="一份面向初学者的 Codex 中文入门教程。">
+  <style>
+    :root { --ink:#102133; --muted:#5f7284; --paper:#f5f8f5; --card:#fff; --mint:#8ce0bb; --blue:#2764e7; --line:#dfe8e3; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei", "PingFang SC", system-ui, sans-serif; line-height:1.6; }
+    .wrap { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    header { padding:18px 0; position:relative; z-index:2; }
+    nav { display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-weight:800; letter-spacing:-.5px; font-size:1.2rem; }
+    .brand i { display:inline-grid; place-items:center; width:27px; height:27px; margin-right:7px; border-radius:8px; background:var(--ink); color:var(--mint); font-style:normal; }
+    nav ul { display:flex; gap:24px; padding:0; margin:0; list-style:none; }
+    a { color:inherit; text-decoration:none; }
+    nav a { font-size:.92rem; color:var(--muted); }
+    .hero { min-height:550px; position:relative; overflow:hidden; display:grid; align-items:center; }
+    .hero:before { content:""; position:absolute; width:620px; height:620px; border-radius:50%; background:#d9f6e7; top:-270px; right:-150px; }
+    .hero:after { content:""; position:absolute; width:330px; height:330px; border-radius:42% 58% 61% 39% / 46% 38% 62% 54%; background:#b9cdfb; bottom:-190px; left:44%; }
+    .hero-grid { position:relative; z-index:1; display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center; padding:60px 0 86px; }
+    .eyebrow { color:var(--blue); font-weight:800; letter-spacing:.11em; font-size:.78rem; text-transform:uppercase; }
+    h1 { margin:12px 0 20px; max-width:650px; font-size:clamp(2.7rem, 6vw, 5.4rem); line-height:1.04; letter-spacing:-.06em; }
+    .hero p { color:var(--muted); font-size:1.1rem; max-width:530px; margin:0 0 28px; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .button { padding:12px 19px; border-radius:10px; font-weight:800; display:inline-block; }
+    .primary { background:var(--ink); color:#fff; box-shadow:0 8px 18px #14233425; }
+    .secondary { border:1px solid #c4d1cb; background:#ffffffb9; }
+    .terminal { position:relative; padding:0; overflow:hidden; border:1px solid #1d3045; border-radius:16px; background:#112238; color:#e6fbf0; box-shadow:16px 18px 0 #a9e5c933; transform:rotate(2deg); }
+    .terminal-bar { padding:13px 16px; background:#1c344e; color:#acc2d2; font-size:.78rem; }
+    .dots span { display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; background:#79d9af; }
+    pre { padding:22px; margin:0; min-height:248px; font: .93rem/1.9 Consolas, monospace; white-space:pre-wrap; }
+    .cmd { color:#8ce0bb; } .comment { color:#8198aa; } .output { color:#f3c969; }
+    section { padding:88px 0; }
+    .section-title { max-width:610px; margin-bottom:32px; }
+    h2 { margin:9px 0; font-size:clamp(2rem, 4vw, 3.2rem); line-height:1.15; letter-spacing:-.045em; }
+    .section-title p { color:var(--muted); margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:17px; }
+    .card { background:var(--card); padding:27px; border:1px solid var(--line); border-radius:14px; }
+    .num { color:var(--blue); font-size:.84rem; font-weight:800; }
+    h3 { margin:8px 0; font-size:1.22rem; }
+    .card p { color:var(--muted); margin:0; font-size:.94rem; }
+    .steps { display:grid; grid-template-columns:180px 1fr; gap:22px; border-top:1px solid var(--line); }
+    .step-label { padding-top:27px; font-weight:800; color:var(--blue); }
+    .step-content { padding:23px 0; border-bottom:1px solid var(--line); }
+    .step-content h3 { margin:0 0 5px; }
+    code { background:#e7f1ec; color:#1d4e3d; padding:2px 6px; border-radius:5px; font-family:Consolas, monospace; }
+    .note { background:var(--ink); color:#fff; padding:42px; border-radius:18px; display:flex; gap:30px; justify-content:space-between; align-items:center; }
+    .note p { color:#b9cad0; margin:8px 0 0; } .note h2 { margin:0; }
+    .note .button { background:var(--mint); color:var(--ink); white-space:nowrap; }
+    footer { padding:28px 0 42px; color:var(--muted); font-size:.86rem; }
+    @media (max-width:700px) { nav ul { display:none; } .hero-grid,.cards { grid-template-columns:1fr; gap:28px; } .hero { min-height:auto; } .terminal { transform:none; } .steps { grid-template-columns:1fr; gap:0; } .step-label { padding:20px 0 0; } .note { align-items:flex-start; flex-direction:column; padding:30px; } section { padding:60px 0; } }
+  </style>
+</head>
+<body>
+  <header class="wrap"><nav><a class="brand" href="#top"><i>&gt;_</i>Codex 学习站</a><ul><li><a href="#start">开始学习</a></li><li><a href="#guide">操作指南</a></li><li><a href="#practice">练习</a></li></ul></nav></header>
+  <main id="top">
+    <div class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">给第一次使用 Codex 的你</div><h1>把想法，<br>变成真的作品。</h1><p>Codex 是你的编程搭档。用自然语言描述目标，它可以帮你读懂项目、修改代码、运行检查，并一步步完成工作。</p><div class="actions"><a class="button primary" href="#start">从这里开始</a><a class="button secondary" href="#guide">查看四步指南 ↓</a></div></div><div class="terminal"><div class="terminal-bar"><span class="dots"><span></span><span></span><span></span></span>　Codex · 项目对话</div><pre><span class="comment"># 直接告诉它你的目标</span>
+<span class="cmd">你：</span> 帮我做一个产品介绍页
+
+<span class="comment"># Codex 会先理解并行动</span>
+<span class="cmd">Codex：</span> 我会先查看现有文件，
+然后创建页面并检查效果。
+
+<span class="output">✓ 已完成：index.html</span></pre></div></div></div>
+    <section id="start"><div class="wrap"><div class="section-title"><div class="eyebrow">先建立正确预期</div><h2>你负责方向，Codex 负责推进。</h2><p>它不是替你“凭空猜答案”的工具，而是会在你的项目里协作完成具体工作的伙伴。</p></div><div class="cards"><article class="card"><div class="num">01 · 描述目标</div><h3>像和同事说话</h3><p>清楚说明想做什么、给谁用，以及你希望的风格或限制。</p></article><article class="card"><div class="num">02 · 审阅变化</div><h3>每一步都看得见</h3><p>它会说明正在做什么。重要改动前，你可以随时提出意见。</p></article><article class="card"><div class="num">03 · 反复打磨</div><h3>继续追问就好</h3><p>例如：“字体再大一点”“改成深色模式”“帮我发布到 GitHub”。</p></article></div></div></section>
+    <section id="guide" style="background:#fff"><div class="wrap"><div class="section-title"><div class="eyebrow">最快上手路径</div><h2>第一次任务，照着这四步走。</h2></div><div class="steps"><div class="step-label">第 1 步</div><div class="step-content"><h3>打开你的项目文件夹</h3><p>把代码所在的文件夹作为工作区打开。没有项目也没关系，直接说“帮我新建一个网页项目”。</p></div><div class="step-label">第 2 步</div><div class="step-content"><h3>用一句话交代任务</h3><p>试试：<code>帮我做一个简洁的个人主页，包含头像、简介和联系方式</code></p></div><div class="step-label">第 3 步</div><div class="step-content"><h3>确认并查看结果</h3><p>阅读它的说明，打开生成的网页或运行结果。觉得不对就直接指出来。</p></div><div class="step-label">第 4 步</div><div class="step-content"><h3>保存到 GitHub</h3><p>完成后说：<code>帮我检查并上传到 GitHub</code>。提交前记得确认不要上传密码或密钥文件。</p></div></div></div></section>
+    <section id="practice"><div class="wrap"><div class="note"><div><div class="eyebrow" style="color:var(--mint)">现在就试一次</div><h2>从一个小任务开始。</h2><p>“帮我为我的咖啡店做一个单页官网，要温暖、简洁、有菜单和预约按钮。”</p></div><a class="button" href="#top">回到顶部</a></div></div></section>
+  </main><footer class="wrap">Codex 学习站 · 先说清目标，再一起把它做出来。</footer>
+</body>
+</html>
